@@ -4,13 +4,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
-  <title>replit</title>
+  <title>Random Password Generator</title>
   <link href="style.css" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
-  Hello world
-  <script src="script.js"></script>
+  <div class="container">
+    <h1>Generate a <br><span>Random Password</span></h1>
+    <div class="display">
+      <input type="text" id="password" placeholder="Password">
+      <img src="images/copy.png" style="width: 40px; height: 40px;" onclick="copyPassword()">
+    </div>
+
+    <button onclick="createPassword()">
+      <img src="images/generate.png" alt="Generate"> Generate Password
+    </button>
+  </div>
+
+  <script>
+    const passwordBox = document.getElementById("password");
+    const length = 12;
+    const upperCase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const lowerCase = "abcdefghijklmnopqrstuvwxyz"; // corrected to lowercase
+    const number = "0123456789";
+    const symbol = "!@#$%^&*()_+{}[]|:;<>,.?/~`-=";
+    const allchars = upperCase + lowerCase + number + symbol;
+
+    function createPassword() {
+      let password = "";
+      password += upperCase[Math.floor(Math.random() * upperCase.length)];
+      password += lowerCase[Math.floor(Math.random() * lowerCase.length)];
+      password += number[Math.floor(Math.random() * number.length)];
+      password += symbol[Math.floor(Math.random() * symbol.length)];
+
+      while (password.length < length) {
+        password += allchars[Math.floor(Math.random() * allchars.length)];
+      }
+
+      passwordBox.value = password;
+    }
+
+    function copyPassword() {
+      passwordBox.select();
+      document.execCommand("copy");
+      alert("Password copied to clipboard!");
+    }
+  </script>
 </body>
 
 </html>
